@@ -16,7 +16,7 @@ lemlib::Drivetrain drivetrain(&left_motor_group,
                               &right_motor_group, // right motor group
                               11.982, // track width
                               lemlib::Omniwheel::NEW_325, // using new 3.25" omnis
-                              360, // drivetrain rpm is 360
+                              250, // drivetrain rpm is 360
                               2 // horizontal drift is 2 (for now)
 );
 
@@ -102,28 +102,28 @@ void opcontrol() {
     } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R2)) {
         intake_motor.move(-127);
     } else {
-        intake_motor.move(0);
+        intake_motor.brake();
     }
         if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
         lift_motor.move(127);
     } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) {
         lift_motor.move(-127);
     } else {
-        lift_motor.move(0);
+        lift_motor.brake();
     }
         if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_UP)) {
-        intake_rotation_motor.move(127);
+        intake_rotation_motor.move(50);
     } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_DOWN)) {
-        intake_rotation_motor.move(-127);
+        intake_rotation_motor.move(-50);
     } else {
-        intake_rotation_motor.move(0);
+        intake_rotation_motor.brake();
     }    
         if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_LEFT)) {
         toggle_motor.move(127);
     } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_RIGHT)) {
         toggle_motor.move(-127);
     } else {
-        toggle_motor.move(0);
+        toggle_motor.brake();
     }
         // delay to save resources
         pros::delay(25);
@@ -185,7 +185,10 @@ void competition_initialize() {}
  * from where it left off.
  */
 void autonomous() {
-    
+    // red
+    toggle_motor.move_relative(1500, 100);
+    // blue
+    // toggle_motor.move_relative(360, 100);
 }
 
 /**
