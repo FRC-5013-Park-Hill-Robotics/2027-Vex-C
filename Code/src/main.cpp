@@ -5,12 +5,12 @@
 pros::MotorGroup left_motor_group({1, 2}, pros::MotorGears::green);
 
 // right motor group
-pros::MotorGroup right_motor_group({-19, -20}, pros::MotorGears::green);
+pros::MotorGroup right_motor_group({-4, -10}, pros::MotorGears::green);
 
-pros::MotorGroup lift_motor({8, -9}, pros::MotorGears::green);
-pros::Motor intake_rotation_motor(10, pros::MotorGears::green);
+pros::MotorGroup lift_motor({-20, 11}, pros::MotorGears::green);
+pros::Motor intake_rotation_motor(8, pros::MotorGears::green);
 pros::Motor intake_motor(7, pros::MotorGears::green);
-pros::Motor toggle_motor(11, pros::MotorGears::green);
+pros::Motor toggle_motor(19, pros::MotorGears::green);
 
 lemlib::Drivetrain drivetrain(&left_motor_group,
                               &right_motor_group, // right motor group
@@ -28,9 +28,9 @@ pros::Rotation horizontal_encoder(5);
 pros::Rotation vertical_encoder(6);
 
 // horizontal tracking wheel
-lemlib::TrackingWheel horizontal_tracking_wheel(&horizontal_encoder, lemlib::Omniwheel::NEW_2, 1);
+lemlib::TrackingWheel horizontal_tracking_wheel(&horizontal_encoder, lemlib::Omniwheel::NEW_2, 5);
 // vertical tracking wheel
-lemlib::TrackingWheel vertical_tracking_wheel(&vertical_encoder, lemlib::Omniwheel::NEW_2, 1);
+lemlib::TrackingWheel vertical_tracking_wheel(&vertical_encoder, lemlib::Omniwheel::NEW_2, 5);
 
 // odometry settings
 lemlib::OdomSensors sensors(&vertical_tracking_wheel, // vertical tracking wheel 1, set to null
@@ -105,9 +105,9 @@ void opcontrol() {
         intake_motor.brake();
     }
         if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
-        lift_motor.move(127);
+        lift_motor.move(150);
     } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) {
-        lift_motor.move(-127);
+        lift_motor.move(-150);
     } else {
         lift_motor.brake();
     }
@@ -185,10 +185,15 @@ void competition_initialize() {}
  * from where it left off.
  */
 void autonomous() {
-    // red
     toggle_motor.move_relative(1500, 100);
-    // blue
-    // toggle_motor.move_relative(360, 100);
+    intake_rotation_motor.move_relative(1500, 100);
+    intake_rotation_motor.brake();
+    pros::delay(2000);
+    chassis.moveToPoint(0, 10, 4000);
+    chassis.moveToPoint(-10, 10, 4000);
+    pros::delay(2000);
+    intake_motor.move_relative(-100, 100);
+    pros::delay(2000);
 }
 
 /**
